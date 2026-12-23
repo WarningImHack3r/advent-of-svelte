@@ -164,6 +164,7 @@
 						{
 							title: "Average time to produce a toy",
 							value: `${Math.round(
+								// eslint-disable-next-line @typescript-eslint/restrict-plus-operands
 								data.reduce((acc, task) => acc + task.minutesTaken, 0) /
 									data.filter(task => task.task === "CREATED_TOY").length
 							)} min`
@@ -171,6 +172,7 @@
 						{
 							title: "Average time to wrap a toy",
 							value: `${Math.round(
+								// eslint-disable-next-line @typescript-eslint/restrict-plus-operands
 								data.reduce((acc, task) => acc + task.minutesTaken, 0) /
 									data.filter(task => task.task === "WRAPPED_PRESENT").length
 							)} min`
@@ -189,6 +191,7 @@
 						},
 						{
 							title: "Cumulative time spent on tasks",
+							// eslint-disable-next-line @typescript-eslint/restrict-plus-operands
 							value: `${Math.round(data.reduce((acc, task) => acc + task.minutesTaken, 0) / 60 / 24)} days`
 						}
 					])}
