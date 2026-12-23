@@ -44,9 +44,9 @@
 	// Settings
 	let settingsOpen = $state(false);
 	let isMaxParticlesValid = $state(true);
-	let unsavedMaxParticles = $state($maxParticles);
+	let unsavedMaxParticles = $state(maxParticles.current);
 	let isSpeedValid = $state(true);
-	let unsavedSpeed = $state($speed);
+	let unsavedSpeed = $state(speed.current);
 
 	// Theme selector
 	type Theme = {
@@ -246,8 +246,8 @@
 								disabled={!isMaxParticlesValid || !isSpeedValid}
 								onclick={() => {
 									settingsOpen = false;
-									$maxParticles = unsavedMaxParticles;
-									$speed = unsavedSpeed;
+									maxParticles.current = unsavedMaxParticles;
+									speed.current = unsavedSpeed;
 								}}
 							>
 								Save changes
