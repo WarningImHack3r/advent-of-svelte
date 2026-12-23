@@ -40,6 +40,7 @@
 		"prettier": "^3.10.3",
 		"prettier-plugin-svelte": "^4.2.0",
 		"prettier-plugin-tailwindcss": "^0.8.1",
+		"runed": "^0.38.0",
 		"svelte": "^5.63.0",
 		"svelte-check": "^4.8.2",
 		"svelte-dnd-action": "^0.9.82",

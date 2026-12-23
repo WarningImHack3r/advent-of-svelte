@@ -1,82 +1,53 @@
 <script module lang="ts">
-	import { localStorageStore } from "$lib/localStorageStore";
+	import { PersistedState } from "runed";
 
-	export let maxParticles = localStorageStore("snowMaxParticles", 100);
-	export let speed = localStorageStore("snowSpeed", 1_000);
+	export let maxParticles = new PersistedState("snowMaxParticles", 100);
+	export let speed = new PersistedState("snowSpeed", 1_000);
 </script>
 
 <script lang="ts">
-	import { onMount, tick } from "svelte";
+	import type { Attachment } from "svelte/attachments";
 	import type { ClassValue } from "svelte/elements";
+	import { innerHeight, innerWidth } from "svelte/reactivity/window";
+	import { mode } from "mode-watcher";
 
 	type Props = {
+		enabled?: boolean;
+		maxParticles?: number;
+		speed?: number;
 		class?: ClassValue;
-		[key: string]: unknown;
 	};
 
-	let { ...props }: Props = $props();
+	let { enabled = true, maxParticles = 100, speed = 300, class: className }: Props = $props();
 
-	let width = $state(0);
-	let height = $state(0);
-	let snowflakes = $state<HTMLCanvasElement>();
-	let particles: {
-		x: number;
-		y: number;
-		radius: number;
-		density: number;
-	}[] = [];
+	const snowLightColor = "rgba(0, 0, 0, 0.2)";
+	const snowDarkColor = "rgba(255, 255, 255, 0.2)";
+
 	let frame: ReturnType<typeof requestAnimationFrame>;
 	let timeout: ReturnType<typeof setTimeout>;
 
-	function resize() {
-		if (!snowflakes) return;
-
-		width = window.innerWidth;
-		height = window.innerHeight;
-
-		snowflakes.width = width;
-		snowflakes.height = height;
-	}
-
-	function debounceResize() {
-		clearTimeout(timeout);
-		cancelAnimationFrame(frame);
-		timeout = setTimeout(startSnow, 100);
-	}
-
-	function regenerateParticles() {
-		const newParticles: typeof particles = [];
-		for (let i = 0; i < $maxParticles; i++) {
-			newParticles.push({
+	function startSnow(ctx: CanvasRenderingContext2D, width: number, height: number) {
+		const particles: {
+			x: number;
+			y: number;
+			radius: number;
+			density: number;
+		}[] = [];
+		for (let i = 0; i < maxParticles; i++) {
+			particles.push({
 				x: Math.random() * width,
 				y: Math.random() * height,
 				radius: 1 + Math.random() * 2,
-				density: Math.random() * $maxParticles
+				density: Math.random() * maxParticles
 			});
 		}
-		return newParticles;
-	}
-
-	function startSnow() {
-		resize();
-
-		particles = regenerateParticles();
-
-		if (!snowflakes) return;
-		const ctx = snowflakes.getContext("2d")!;
 
 		// Draw the flakes
 		function draw() {
 			ctx.clearRect(0, 0, width, height);
 
-			const colorScheme = window
-				.getComputedStyle(document.documentElement)
-				.getPropertyValue("color-scheme");
-			const darkMode = colorScheme
-				? colorScheme === "dark"
-				: window.matchMedia("(prefers-color-scheme: dark)").matches;
 			for (let particle of particles) {
-				ctx.fillStyle = darkMode ? "rgba(255, 255, 255, 0.4)" : "rgba(0, 0, 0, 0.4)";
+				ctx.fillStyle = mode.current === "dark" ? snowDarkColor : snowLightColor;
 				ctx.beginPath();
 				ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2, true);
 				ctx.fill();
@@ -85,10 +56,9 @@
 		}
 
 		// Move the snowflakes
-		let angle = 0;
-		let margin = 50;
-		function update(time = Date.now()) {
-			angle = time / 3000;
+		const margin = 50;
+		function update() {
+			const angle = Date.now() / 3000;
 			for (let [i, particle] of particles.entries()) {
 				// Updating X and Y coordinates
 				particle.y += 1 + Math.cos(angle + particle.density) + particle.radius / 2;
@@ -106,28 +76,20 @@
 						};
 					} else {
 						// If the flake is exiting from the right
-						if (Math.sin(angle) > 0) {
-							// Enter from the left
-							particles[i] = {
-								x: -margin,
-								y: Math.random() * height,
-								radius: particle.radius,
-								density: particle.density
-							};
-						} else {
-							// Enter from the right
-							particles[i] = {
-								x: width + margin,
-								y: Math.random() * height,
-								radius: particle.radius,
-								density: particle.density
-							};
-						}
+						particles[i] = {
+							x:
+								Math.sin(angle) > 0
+									? -margin // Enter from the left
+									: width + margin, // Enter from the right
+							y: Math.random() * height,
+							radius: particle.radius,
+							density: particle.density
+						};
 					}
 				}
 			}
 			frame = requestAnimationFrame(() => {
-				timeout = setTimeout(draw, 1000 / 60 / ($speed / 1000));
+				timeout = setTimeout(draw, 1000 / 60 / (speed / 1000));
 			});
 		}
 
@@ -135,20 +97,22 @@
 		draw();
 	}
 
-	onMount(() => {
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-		tick().then(startSnow);
+	const letItSnow: Attachment<HTMLCanvasElement> = canvas => {
+		canvas.width = innerWidth.current ?? 0; // additionally re-runs the attachment on window resize
+		canvas.height = innerHeight.current ?? 0;
 
-		maxParticles.subscribe(debounceResize);
-		speed.subscribe(debounceResize);
+		const context = canvas.getContext("2d");
+
+		if (context && enabled) {
+			startSnow(context, canvas.width, canvas.height);
+		}
 
 		return () => {
 			clearTimeout(timeout);
 			cancelAnimationFrame(frame);
+			context?.clearRect(0, 0, canvas.width, canvas.height);
 		};
-	});
+	};
 </script>
 
-<svelte:window onresize={debounceResize} />
-
-<canvas aria-hidden="true" bind:this={snowflakes} {width} {height} class={props.class}></canvas>
+<canvas aria-hidden="true" {@attach letItSnow} class={className}></canvas>

@@ -2,6 +2,7 @@
 	import "../app.css";
 	import { onMount } from "svelte";
 	import { goto } from "$app/navigation";
+	import { resolve } from "$app/paths";
 	import { page } from "$app/state";
 	import {
 		ArrowUpRight,
@@ -97,11 +98,11 @@
 <ModeWatcher />
 <Toaster closeButton />
 <header
-	class="sticky top-0 z-40 w-full border-b bg-background/95 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-background/60"
+	class="sticky top-0 z-40 w-full border-b bg-background/95 shadow-sm backdrop-blur supports-backdrop-filter:bg-background/60"
 >
 	<div class="mx-auto flex h-14 w-full items-center px-8">
 		<!-- Left part -->
-		<a href="/" class="flex items-center gap-2">
+		<a href={resolve("/")} class="flex items-center gap-2">
 			<img src="https://advent.sveltesociety.dev/favicon.png" alt="Advent of Svelte" class="h-8" />
 			<div class="hidden text-nowrap xs:block">
 				<h2 class="font-semibold xs:text-xl">Advent of Svelte</h2>
@@ -134,19 +135,23 @@
 				<DropdownMenu.Content align="start">
 					<DropdownMenu.RadioGroup bind:value={selectedYear}>
 						{#each data.years as { year, components } (year)}
-							{@const progressPercentage = (components / maxComponents) * 100}
+							{const progressPercentage = $derived((components / maxComponents) * 100)}
 							<DropdownMenu.RadioItem
-								class={"group flex cursor-pointer flex-col items-start [&>*:first-child]:top-[0.7rem] [&>*:not(:nth-child(2))]:z-10" +
-									(components > 0 && components < maxComponents
-										? " data-[highlighted]:bg-transparent"
-										: "")}
+								class={[
+									"group flex cursor-pointer flex-col items-start [&>*:first-child]:top-[0.7rem] [&>*:not(:nth-child(2))]:z-10",
+									{
+										"data-highlighted:bg-transparent": components > 0 && components < maxComponents
+									}
+								]}
 								value={year}
-								onclick={() => goto(`/${year}`)}
+								onclick={() =>
+									// eslint-disable-next-line svelte/no-navigation-without-resolve
+									goto(`/${year}`)}
 							>
 								<div class="absolute inset-0">
 									{#if components > 0 && components < maxComponents}
 										<div
-											class="h-full w-[var(--width)] rounded-sm bg-accent/75 transition-[width,_background-color] group-hover:w-full group-hover:bg-accent"
+											class="h-full w-(--width) rounded-sm bg-accent/75 transition-[width,background-color] group-hover:w-full group-hover:bg-accent"
 											style="--width: {progressPercentage}%"
 										></div>
 										<div
@@ -267,16 +272,17 @@
 							<Button {...props} variant="ghost" size="icon" class="w-14 gap-1">
 								<div class="flex items-center">
 									<Sun
-										class="!size-5 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
+										class="size-5! scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90"
 									/>
 									<Moon
-										class="absolute !size-5 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
+										class="absolute size-5! scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0"
 									/>
 								</div>
 								<ChevronDown
-									class="size-4 opacity-50 transition-transform {themeSwitcherOpen
-										? 'rotate-180'
-										: ''}"
+									class={[
+										"size-4 opacity-50 transition-transform",
+										themeSwitcherOpen && "rotate-180"
+									]}
 								/>
 								<span class="sr-only">Change theme</span>
 							</Button>
@@ -288,7 +294,7 @@
 						<DropdownMenu.RadioGroup bind:value={theme}>
 							{#each themes as availableTheme (availableTheme.label)}
 								<DropdownMenu.RadioItem
-									class="cursor-pointer data-[disabled]:opacity-75"
+									class="cursor-pointer data-disabled:opacity-75"
 									value={availableTheme.value}
 									disabled={theme === availableTheme.value}
 									onclick={() =>

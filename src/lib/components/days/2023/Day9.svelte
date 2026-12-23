@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from "svelte";
+	import { fromAction } from "svelte/attachments";
 	import { AlarmClock } from "@lucide/svelte";
 	import { confetti } from "@neoconfetti/svelte";
 	import * as Card from "$lib/components/ui/card";
@@ -11,6 +12,7 @@
 
 	function updateTimer() {
 		const now = new Date();
+		// eslint-disable-next-line svelte/prefer-svelte-reactivity
 		const christmas = new Date(now.getFullYear(), 11, 24);
 		const diff = christmas.getTime() - now.getTime();
 
@@ -54,14 +56,15 @@
 			{#if days === 0 && hours === 0 && minutes === 0 && seconds === 0}
 				<div class="flex flex-col items-center">
 					<div
-						use:confetti={{
-							particleShape: "circles",
-							particleCount: 100,
-							duration: 7_500,
-							colors: ["white", "hsl(var(--primary))", "orange"],
-							stageWidth: 400,
-							stageHeight: 170
-						}}
+						{@attach node =>
+							fromAction(confetti, () => ({
+								particleShape: "circles" as const,
+								particleCount: 100,
+								duration: 7_500,
+								colors: ["white", "hsl(var(--primary))", "orange"],
+								stageWidth: 400,
+								stageHeight: 170
+							}))(node)}
 					></div>
 					<span class="motion-safe:animate-bounce-and-spin-y">Christmas is here!</span>
 				</div>
@@ -81,23 +84,23 @@
 					</span>
 				{/if}
 				{#if days !== 0 || hours !== 0 || minutes !== 0}
-					<span class="tracking-tighter tabular-nums"
-						>{minutes < 0
+					<span class="tracking-tighter tabular-nums">
+						{minutes < 0
 							? "--"
 							: minutes.toLocaleString("en", {
 									minimumIntegerDigits: 2,
 									useGrouping: false
-								})}</span
-					><span class="text-3xl font-light text-muted-foreground">m</span>
+								})}
+					</span><span class="text-3xl font-light text-muted-foreground">m</span>
 				{/if}
-				<span class="tracking-tighter tabular-nums"
-					>{seconds < 0
+				<span class="tracking-tighter tabular-nums">
+					{seconds < 0
 						? "--"
 						: seconds.toLocaleString("en", {
 								minimumIntegerDigits: 2,
 								useGrouping: false
-							})}</span
-				><span class="text-3xl font-light text-muted-foreground">s</span>
+							})}
+				</span><span class="text-3xl font-light text-muted-foreground">s</span>
 			{/if}
 		</div>
 	</Card.Content>

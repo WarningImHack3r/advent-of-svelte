@@ -53,14 +53,14 @@
 			<Snowflake class="text-primary" />
 			<div class="flex flex-col">
 				<Card.Title>Snow Globe Creator</Card.Title>
-				<Card.Description
-					>Create your snow globe you can share with your friends and family.</Card.Description
-				>
+				<Card.Description>
+					Create your snow globe you can share with your friends and family.
+				</Card.Description>
 			</div>
 		</Card.Header>
 		<Card.Content class="flex flex-col gap-8">
 			<!-- Globe -->
-			<Day15 class="relative mx-auto h-96 w-[22rem]" fill={fillHex} color={borderHex}>
+			<Day15 class="relative mx-auto h-96 w-88" fill={fillHex} color={borderHex}>
 				<Snowflakes class="size-full rounded-full" />
 				<div class="absolute inset-0 mb-6 flex items-end justify-center">
 					{#each imagesToShow as { src, alt, show }, i (i)}
@@ -76,10 +76,10 @@
 				<div class="flex flex-col gap-4">
 					<div class="flex items-center gap-4">
 						<span class="font-semibold">Figures to show:</span>
-						{#each imagesToShow as { alt }, index (index)}
+						{#each imagesToShow as image, index (index)}
 							<div class="flex items-center space-x-2">
-								<Checkbox id={index.toString()} bind:checked={imagesToShow[index]!.show} />
-								<Label for={index.toString()}>{alt}</Label>
+								<Checkbox id={index.toString()} bind:checked={image.show} />
+								<Label for={index.toString()}>{image.alt}</Label>
 							</div>
 						{/each}
 					</div>

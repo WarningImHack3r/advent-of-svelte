@@ -100,12 +100,17 @@
 	});
 
 	$effect(() => {
-		if (firstCard !== null && secondCard !== null) {
+		if (
+			firstCard !== null &&
+			firstCardIndex !== null &&
+			secondCard !== null &&
+			secondCardIndex !== null
+		) {
 			// Two cards have been flipped
 			untrack(() => tries++);
 			if (firstCard === secondCard) {
 				// Match
-				pairsFoundIndex.push(firstCardIndex!, secondCardIndex!);
+				pairsFoundIndex.push(firstCardIndex, secondCardIndex);
 				// The score is the percentage of pairs found compared to the time it took to find them
 				score = calculateScore();
 				hideCards();
@@ -123,9 +128,8 @@
 
 	let localStorageHighScore = $state<number | null>();
 	$effect(() => {
-		localStorageHighScore = localStorage.getItem("memory-game-high-score")
-			? parseInt(localStorage.getItem("memory-game-high-score")!)
-			: null;
+		const lsItem = localStorage.getItem("memory-game-high-score");
+		localStorageHighScore = lsItem ? parseInt(lsItem) : null;
 		return () => clearInterval(interval);
 	});
 </script>
@@ -155,7 +159,7 @@
 			<div
 				class={[
 					"mt-8 flex flex-col gap-8 lg:mb-8 lg:grid lg:grid-cols-2",
-					{ "max-lg:!flex-col-reverse": !timerStarted && gameStarted }
+					{ "max-lg:flex-col-reverse!": !timerStarted && gameStarted }
 				]}
 			>
 				<!-- Playing field -->
@@ -164,10 +168,11 @@
 					style="grid-template-columns: repeat({gridWidth}, max-content);"
 				>
 					{#each cards as number, index (index)}
-						{@const isFlipped =
+						{const isFlipped = $derived(
 							pairsFoundIndex.includes(index) ||
-							firstCardIndex === index ||
-							secondCardIndex === index}
+								firstCardIndex === index ||
+								secondCardIndex === index
+						)}
 						<button
 							type="button"
 							onclick={() => {

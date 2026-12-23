@@ -85,7 +85,7 @@
 				</Popover.Content>
 			</Popover.Root>
 			{#if search}
-				{@const tally = kids.find(f => f.name === search)?.tally ?? 0}
+				{const tally = $derived(kids.find(f => f.name === search)?.tally ?? 0)}
 				<Card.Root class="mt-4">
 					<Card.Header class="flex flex-row items-center justify-between space-y-0 pb-2">
 						<div>

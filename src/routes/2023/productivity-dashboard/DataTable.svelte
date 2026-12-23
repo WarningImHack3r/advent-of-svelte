@@ -36,7 +36,7 @@
 
 	function setNextSorting<T>(column: Column<T>) {
 		const next = column.getNextSortingOrder();
-		if (!next) column.clearSorting();
+		if (next === false) column.clearSorting();
 		else column.toggleSorting(next === "desc");
 	}
 
@@ -98,7 +98,7 @@
 							render: () => `${d.toLocaleDateString()} @ ${d.toLocaleTimeString()}`
 						};
 					}),
-					"" + row.getValue("date")
+					`${row.getValue("date")}`
 				);
 			}
 		}
@@ -183,7 +183,7 @@
 					<DropdownMenu.CheckboxItem
 						class="cursor-pointer capitalize"
 						closeOnSelect={false}
-						bind:checked={() => column.getIsVisible(), v => column.toggleVisibility(!!v)}
+						bind:checked={() => column.getIsVisible(), v => column.toggleVisibility(v)}
 					>
 						{column.id.replace(/([A-Z][a-z])/g, " $1").replace(/(\d)/g, " $1")}
 					</DropdownMenu.CheckboxItem>

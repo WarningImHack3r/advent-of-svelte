@@ -145,11 +145,11 @@
 						</Card.Root>
 						<div class="grid grid-flow-col grid-rows-2 gap-2 overflow-x-auto pr-6">
 							{#each presents as present, i (i)}
-								{@const CheckComponent = selectedPresents.some(selected =>
-									arePresentsEqual(selected, present)
-								)
-									? SquareCheck
-									: Square}
+								{const CheckComponent = $derived(
+									selectedPresents.some(selected => arePresentsEqual(selected, present))
+										? SquareCheck
+										: Square
+								)}
 								<div
 									class="relative rounded-lg border bg-card text-card-foreground shadow-sm has-checked:border-primary"
 								>
@@ -200,12 +200,12 @@
 						</div>
 						<div class="flex flex-col gap-2">
 							<Skeleton class="h-10 w-20" />
-							<Skeleton class="h-6 w-[11.5rem]" />
+							<Skeleton class="h-6 w-46" />
 						</div>
 					</div>
 				{:then data}
 					<!-- Deliveries list -->
-					<div class="flex max-h-[12.5rem] flex-col gap-2 overflow-x-hidden overflow-y-auto">
+					<div class="flex max-h-50 flex-col gap-2 overflow-x-hidden overflow-y-auto">
 						{#each data.slice(0, 100) as delivery, i (i)}
 							<Card.Root class="bg-accent/75 py-4">
 								<Card.Header class="flex-row items-baseline gap-1.5 space-y-0 px-4 pt-0 pb-2">

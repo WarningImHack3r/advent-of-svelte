@@ -41,7 +41,8 @@
 			tasks: { elf: string; numberOfTasks: number }[];
 		}[] = [];
 
-		tasks.forEach(task => {
+		for (const task of tasks) {
+			// eslint-disable-next-line svelte/prefer-svelte-reactivity
 			const taskDate = new Date(task.date);
 			taskDate.setMinutes(0, 0, 0);
 			const day = tasksByDay.find(day => {
@@ -61,7 +62,7 @@
 					tasks: [{ elf: task.elf, numberOfTasks: 1 }]
 				});
 			}
-		});
+		}
 
 		return tasksByDay;
 	}
@@ -103,7 +104,7 @@
 						<Skeleton class="h-10 w-full max-w-sm" />
 						<Skeleton class="ml-auto h-10 w-28" />
 					</div>
-					<Skeleton class="h-[36rem] w-full" />
+					<Skeleton class="h-144 w-full" />
 					<div class="flex items-center py-4">
 						<Skeleton class="h-4 w-44" />
 						<Skeleton class="ml-auto h-10 w-1/3" />
@@ -138,14 +139,18 @@
 						<Skeleton class="h-6 w-1/3" />
 					</div>
 				{:then data}
-					{@const orderedElves = tasksToByElf(data)
-						.sort((a, b) => b.numberOfTasks - a.numberOfTasks)
-						.map((elf, index) => ({ ...elf, id: index }))}
-					{@const orderedDays = tasksToByDay(data).sort(
-						(a, b) => new Date(a.dayHour).getTime() - new Date(b.dayHour).getTime()
+					{const orderedElves = $derived(
+						tasksToByElf(data)
+							.sort((a, b) => b.numberOfTasks - a.numberOfTasks)
+							.map((elf, index) => ({ ...elf, id: index }))
 					)}
-					{@const elves = new Set(data.map(d => d.elf))}
-					{@const stats = [
+					{const orderedDays = $derived(
+						tasksToByDay(data).sort(
+							(a, b) => new Date(a.dayHour).getTime() - new Date(b.dayHour).getTime()
+						)
+					)}
+					{const elves = $derived(new Set(data.map(d => d.elf)))}
+					{const stats = $derived([
 						{ title: "Total task fulfilled", value: data.length },
 						{ title: "Total elves", value: elves.size },
 						{
@@ -158,19 +163,17 @@
 						},
 						{
 							title: "Average time to produce a toy",
-							value:
-								Math.round(
-									data.reduce((acc, task) => acc + task.minutesTaken, 0) /
-										data.filter(task => task.task === "CREATED_TOY").length
-								) + " min"
+							value: `${Math.round(
+								data.reduce((acc, task) => acc + task.minutesTaken, 0) /
+									data.filter(task => task.task === "CREATED_TOY").length
+							)} min`
 						},
 						{
 							title: "Average time to wrap a toy",
-							value:
-								Math.round(
-									data.reduce((acc, task) => acc + task.minutesTaken, 0) /
-										data.filter(task => task.task === "WRAPPED_PRESENT").length
-								) + " min"
+							value: `${Math.round(
+								data.reduce((acc, task) => acc + task.minutesTaken, 0) /
+									data.filter(task => task.task === "WRAPPED_PRESENT").length
+							)} min`
 						},
 						{
 							title: "Elf with the most tasks in a day",
@@ -186,11 +189,9 @@
 						},
 						{
 							title: "Cumulative time spent on tasks",
-							value:
-								Math.round(data.reduce((acc, task) => acc + task.minutesTaken, 0) / 60 / 24) +
-								" days"
+							value: `${Math.round(data.reduce((acc, task) => acc + task.minutesTaken, 0) / 60 / 24)} days`
 						}
-					]}
+					])}
 					<!-- History -->
 					<h2 class="text-3xl font-bold">History</h2>
 					<DataTable tableData={data} />

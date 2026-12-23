@@ -29,7 +29,7 @@
 			<span class="text-primary">{dashboards[currentDashboard]}</span>
 			Dashboard
 		</h2>
-		<Button href={page.url + "/diy"} class="group ml-auto xs:ml-0">
+		<Button href={page.url.href + "/diy"} class="group ml-auto xs:ml-0">
 			<Paintbrush class="mr-2 size-6" />
 			<span class="hidden sm:block">DIYs</span>
 			<ChevronRight

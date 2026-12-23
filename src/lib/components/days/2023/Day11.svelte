@@ -17,13 +17,15 @@
 		const first =
 			firstNames.find(
 				name =>
-					name.startsWith(lastName[0]!.toUpperCase()) &&
+					!!lastName[0] &&
+					name.startsWith(lastName[0].toUpperCase()) &&
 					name.length >= Math.max(5, firstName.length)
 			) ?? firstNames.find(name => name.length >= Math.max(5, firstName.length));
 		const last =
 			lastNames.find(
 				name =>
-					name.startsWith(lastName[0]!.toUpperCase()) &&
+					!!lastName[0] &&
+					name.startsWith(lastName[0].toUpperCase()) &&
 					name.length >= Math.max(6, lastName.length - 2)
 			) ?? lastNames.find(name => name.length >= Math.max(6, lastName.length - 2));
 		if (!first || !last) {

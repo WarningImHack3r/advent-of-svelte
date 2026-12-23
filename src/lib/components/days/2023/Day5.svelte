@@ -28,7 +28,7 @@
 		let maxCount, maxElf;
 		for (let task of tasks) {
 			obj[task.elf] = (obj[task.elf] || 0) + 1;
-			if (!maxCount || obj[task.elf]! > maxCount) {
+			if (!maxCount || (obj[task.elf] ?? 0) > maxCount) {
 				maxElf = task.elf;
 				maxCount = obj[task.elf];
 			}
@@ -59,7 +59,8 @@
 			mostProductiveElf = findMostProductiveElf(tasks) || "--";
 			completionRate = ((totalPresents / totalToys) * 100).toFixed(2);
 
-			const latestTask = tasks[tasks.length - 1]!;
+			const latestTask = tasks.at(-1);
+			if (!latestTask) return;
 			let dateDiff = new Date().getTime() - new Date(latestTask.date).getTime();
 			let relevantUnit: Intl.RelativeTimeFormatUnit;
 			switch (true) {

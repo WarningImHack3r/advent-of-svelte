@@ -92,7 +92,7 @@
 	let focusedTextArea = $state<(typeof registeredTextAreas)[keyof typeof registeredTextAreas]>();
 	let textAreaFocusTimeout: ReturnType<typeof setTimeout> | undefined = undefined;
 	$effect(() => {
-		if (focusedTextAreaId) focusedTextArea = registeredTextAreas[focusedTextAreaId]!;
+		if (focusedTextAreaId) focusedTextArea = registeredTextAreas[focusedTextAreaId];
 	});
 
 	// CALLBACKS & UTILS
@@ -117,7 +117,8 @@
 			const idx = availableItems.findIndex(item => item.id === event.info.id);
 			const newId = `${event.info.id}_copy_${Math.round(Math.random() * 100000)}`;
 			items = items.filter(item => !item[SHADOW_ITEM_MARKER_PROPERTY_NAME]);
-			items.splice(idx, 0, { ...availableItems[idx]!, id: newId });
+			const item = availableItems[idx];
+			if (item) items.splice(idx, 0, { ...item, id: newId });
 			availableItems = items.sort((a, b) => idToInt(a.id) - idToInt(b.id));
 			shouldIgnoreDndEvents = true;
 		} else if (!shouldIgnoreDndEvents) {
@@ -164,7 +165,7 @@
 			const largestEmptyItemId = +event.items
 				.filter(item => item.item === null && !item[SHADOW_ITEM_MARKER_PROPERTY_NAME])
 				.sort((a, b) => +a.id - +b.id)
-				.findLast(Boolean)!.id;
+				.findLast(Boolean)?.id;
 			placedItems = newItems.concat(
 				Array.from({ length: cardSize - newItems.length }, (_, i) => ({
 					id: (largestEmptyItemId + i + 1).toString(),
@@ -182,10 +183,7 @@
 		placedItems = event.items as typeof placedItems;
 	}
 
-	function transformDraggedElement<T extends Item = { item?: PossibleItem }>(
-		element: HTMLElement | undefined,
-		data: T | undefined
-	) {
+	function transformDraggedElement(element: HTMLElement | undefined, data: Item | undefined) {
 		if (!element || !data || !data.item) return;
 		switch (data.item.type) {
 			case "decoration":
@@ -200,7 +198,7 @@
 	function textAreaFocused(element: EventTarget) {
 		if (textAreaFocusTimeout) clearTimeout(textAreaFocusTimeout);
 		let id = Object.keys(registeredTextAreas).find(
-			key => registeredTextAreas[key]!.element === element
+			key => registeredTextAreas[key]?.element === element
 		) as ReturnType<typeof crypto.randomUUID> | undefined;
 		if (!id) {
 			id = crypto.randomUUID();
@@ -275,8 +273,8 @@
 				onconsider={e => itemDropConsider(e.detail)}
 				onfinalize={e => itemDropEnd(e.detail)}
 			>
-				{#each availableItems.filter(item => item.item) as item (item.id)}
-					{@const element = item.item}
+				{#each availableItems.filter(item => item.item !== undefined) as item (item.id)}
+					{const element = $derived(item.item)}
 					<div
 						class="flex size-24 flex-col items-center justify-center gap-0.5 rounded-2xl border-2 border-muted-foreground/50 bg-muted/75 text-center"
 						animate:flip={{ duration: flipDurationMs }}
@@ -339,7 +337,7 @@
 									class="visible absolute inset-0 rounded-2xl border border-dashed border-gray-500 bg-black/30"
 								></div>
 							{:else if item.item}
-								{@const element = item.item}
+								{const element = $derived(item.item)}
 								{#if element.type === "decoration"}
 									<img src={element.image} alt={element.name} class="h-full" />
 								{:else if element.type === "text"}
@@ -351,8 +349,7 @@
 											textAreaFocused(target);
 										}}
 										onfocusout={textAreaUnfocused}
-										class="size-full resize-none rounded-2xl bg-transparent p-2"
-									></textarea>
+										class="size-full resize-none rounded-2xl bg-transparent p-2"></textarea>
 								{/if}
 								<!--{:else}-->
 								<!-- DEBUG -->

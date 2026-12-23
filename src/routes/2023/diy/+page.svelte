@@ -43,7 +43,7 @@
 								<p class="text-muted-foreground">{diy.description}</p>
 							</div>
 						</div>
-						<Button href={page.url + diy.url} variant="outline" class="ml-auto self-center">
+						<Button href={page.url.href + diy.url} variant="outline" class="ml-auto self-center">
 							Visit
 							<ChevronRight class="ml-2 size-4" />
 						</Button>

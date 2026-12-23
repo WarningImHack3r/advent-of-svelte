@@ -156,7 +156,7 @@
 	}
 
 	function stop() {
-		if (!oscillator || !gainNode || !isPlaying) return;
+		if (oscillator === undefined || gainNode === undefined || !isPlaying) return;
 		isPlaying = false;
 		clearInterval(intervalId);
 		elapsedTime = "0:00";
