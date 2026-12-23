@@ -23,6 +23,7 @@
 		"@neoconfetti/svelte": "^2.2.2",
 		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@sveltejs/kit": "^2.70.4",
+		"@sveltejs/load-config": "^0.2.4",
 		"@tailwindcss/vite": "^4.3.5",
 		"@tanstack/table-core": "^8.21.3",
 		"@total-typescript/ts-reset": "^0.6.1",
