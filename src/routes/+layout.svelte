@@ -11,7 +11,7 @@
 		Monitor,
 		Settings2,
 		Sun,
-		type Icon
+		type LucideIcon
 	} from "@lucide/svelte";
 	import { toast } from "svelte-sonner";
 	import { ModeWatcher, resetMode, setMode } from "mode-watcher";
@@ -51,7 +51,7 @@
 	type Theme = {
 		value: typeof theme;
 		label: string;
-		icon: typeof Icon;
+		icon: LucideIcon;
 	};
 	const themes: Theme[] = [
 		{

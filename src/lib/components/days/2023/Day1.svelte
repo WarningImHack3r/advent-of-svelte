@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Check, ChevronsUpDown, Frown, Gift } from "@lucide/svelte";
+	import { Check, ChevronsUpDown, FaceSlightlyFrowning, Gift } from "@lucide/svelte";
 	import { cn } from "$lib/utils";
 	import { Button } from "$lib/components/ui/button";
 	import { Skeleton } from "$lib/components/ui/skeleton";
@@ -98,7 +98,7 @@
 						{#if tally > 0}
 							<Gift class="size-6 text-primary" />
 						{:else}
-							<Frown class="size-6 text-red-500" />
+							<FaceSlightlyFrowning class="size-6 text-red-500" />
 						{/if}
 					</Card.Header>
 					<Card.Content>

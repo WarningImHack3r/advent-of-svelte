@@ -19,7 +19,7 @@
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
 		"@internationalized/date": "^3.12.4",
-		"@lucide/svelte": "^0.577.0",
+		"@lucide/svelte": "^1.95.0",
 		"@neoconfetti/svelte": "^2.2.2",
 		"@sveltejs/adapter-vercel": "^7.0.5",
 		"@sveltejs/kit": "^2.70.4",
