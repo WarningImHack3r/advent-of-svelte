@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { untrack } from "svelte";
 	import { ChevronLeft, Club } from "@lucide/svelte";
-	import { Button } from "$lib/components/ui/button";
-	import { Skeleton } from "$lib/components/ui/skeleton";
-	import { Slider } from "$lib/components/ui/slider";
-	import * as AlertDialog from "$lib/components/ui/alert-dialog";
-	import * as Card from "$lib/components/ui/card";
-	import * as Tooltip from "$lib/components/ui/tooltip";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import { Slider } from "#lib/components/ui/slider/index.ts";
+	import * as AlertDialog from "#lib/components/ui/alert-dialog/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 
 	// Grid definition
 	const gridPossibilities = {

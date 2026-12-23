@@ -2,11 +2,11 @@
 	import { onDestroy } from "svelte";
 	import { crossfade } from "svelte/transition";
 	import { Languages, Play, Square } from "@lucide/svelte";
-	import { cn } from "$lib/utils";
-	import { buttonVariants } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { Separator } from "$lib/components/ui/separator";
-	import * as Card from "$lib/components/ui/card";
+	import { cn } from "#lib/utils.ts";
+	import { buttonVariants } from "#lib/components/ui/button/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
 
 	// Morse
 	const morseCode: Record<string, string> = {

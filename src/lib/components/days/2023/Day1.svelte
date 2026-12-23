@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { Check, ChevronsUpDown, FaceSlightlyFrowning, Gift } from "@lucide/svelte";
-	import { cn } from "$lib/utils";
-	import { Button } from "$lib/components/ui/button";
-	import { Skeleton } from "$lib/components/ui/skeleton";
-	import * as Card from "$lib/components/ui/card";
-	import * as Command from "$lib/components/ui/command";
-	import * as Popover from "$lib/components/ui/popover";
+	import { cn } from "#lib/utils.ts";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import * as Command from "#lib/components/ui/command/index.ts";
+	import * as Popover from "#lib/components/ui/popover/index.ts";
 
 	type Props = {
 		kids: Promise<{ name: string; tally: number }[]>;

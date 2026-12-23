@@ -16,16 +16,16 @@
 	} from "@lucide/svelte";
 	import { toast } from "svelte-sonner";
 	import { ModeWatcher, resetMode, setMode } from "mode-watcher";
-	import { cn } from "$lib/utils";
-	import Santa from "$lib/components/Santa.svelte";
-	import Snowflakes, { maxParticles, speed } from "$lib/components/Snowflakes.svelte";
-	import { Button, buttonVariants } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import { Label } from "$lib/components/ui/label";
-	import { Toaster } from "$lib/components/ui/sonner";
-	import * as Dialog from "$lib/components/ui/dialog";
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import * as Tooltip from "$lib/components/ui/tooltip";
+	import { cn } from "#lib/utils.ts";
+	import Santa from "#lib/components/Santa.svelte";
+	import Snowflakes, { maxParticles, speed } from "#lib/components/Snowflakes.svelte";
+	import { Button, buttonVariants } from "#lib/components/ui/button/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import { Toaster } from "#lib/components/ui/sonner/index.ts";
+	import * as Dialog from "#lib/components/ui/dialog/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 
 	let { data, children } = $props();
 

@@ -9,13 +9,13 @@
 		VisTooltip,
 		VisXYContainer
 	} from "@unovis/svelte";
-	import type { Task } from "$lib/components/days/2023/Day5.svelte";
+	import type { Task } from "#lib/components/days/2023/Day5.svelte";
 	import DataTable from "./DataTable.svelte";
-	import { Button } from "$lib/components/ui/button";
-	import { Separator } from "$lib/components/ui/separator";
-	import { Skeleton } from "$lib/components/ui/skeleton";
-	import * as Card from "$lib/components/ui/card";
-	import * as Tooltip from "$lib/components/ui/tooltip";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 
 	let container = $state<HTMLDivElement>();
 

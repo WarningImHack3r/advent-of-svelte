@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { blur, fade, fly } from "svelte/transition";
 	import { Cookie, Minus, Plus } from "@lucide/svelte";
-	import { Button } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
 
 	let cookiesCount = $state(0);
 	let lastAdjustmentPositive = $state(false);

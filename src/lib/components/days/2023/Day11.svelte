@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount } from "svelte";
 	import { Dices } from "@lucide/svelte";
-	import { Button } from "$lib/components/ui/button";
-	import { Input } from "$lib/components/ui/input";
-	import * as Card from "$lib/components/ui/card";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
 
 	let firstNames: string[] = [];
 	let lastNames: string[] = [];

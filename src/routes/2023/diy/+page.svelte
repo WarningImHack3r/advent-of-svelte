@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { page } from "$app/state";
 	import { ChevronRight, type Component, ScrollText, Snowflake } from "@lucide/svelte";
-	import { Button } from "$lib/components/ui/button";
-	import { Separator } from "$lib/components/ui/separator";
-	import * as Card from "$lib/components/ui/card";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Separator } from "#lib/components/ui/separator/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
 
 	type Diy = {
 		icon: typeof Component;

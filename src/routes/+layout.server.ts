@@ -22,7 +22,7 @@ function getRoutes(): Route[] {
 		)
 	].map(year => ({
 		year,
-		components: Object.keys(import.meta.glob("$lib/components/days/**/*")).filter(component => {
+		components: Object.keys(import.meta.glob("#lib/components/days/**/*")).filter(component => {
 			const yearDir = component.split("/").at(-2);
 			return yearDir ? yearDir === year : component.includes(year);
 		}).length

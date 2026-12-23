@@ -11,8 +11,8 @@
 	import { onDestroy, onMount } from "svelte";
 	import { page } from "$app/state";
 	import { ArrowRight, Gauge } from "@lucide/svelte";
-	import { Button } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
 
 	function stringFromTaskType(task: Task["task"]) {
 		switch (task) {

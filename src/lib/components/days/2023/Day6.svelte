@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onDestroy } from "svelte";
 	import { BoomBox } from "@lucide/svelte";
-	import { cn } from "$lib/utils";
-	import * as Card from "$lib/components/ui/card";
-	import { buttonVariants } from "$lib/components/ui/button";
+	import { cn } from "#lib/utils.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import { buttonVariants } from "#lib/components/ui/button/index.ts";
 
 	const christmasSongs = [
 		"https://www.youtube.com/watch?v=aAkMkVFwAoo",

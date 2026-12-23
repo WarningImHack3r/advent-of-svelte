@@ -13,18 +13,18 @@
 		getSortedRowModel
 	} from "@tanstack/table-core";
 	import { ChevronDown, ChevronLeft, ChevronRight } from "@lucide/svelte";
-	import type { Task } from "$lib/components/days/2023/Day5.svelte";
-	import { Button } from "$lib/components/ui/button";
+	import type { Task } from "#lib/components/days/2023/Day5.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
 	import {
 		createSvelteTable,
 		FlexRender,
 		renderComponent,
 		renderSnippet
-	} from "$lib/components/ui/data-table";
-	import { Input } from "$lib/components/ui/input";
-	import * as DropdownMenu from "$lib/components/ui/dropdown-menu";
-	import * as Pagination from "$lib/components/ui/pagination";
-	import * as Table from "$lib/components/ui/table";
+	} from "#lib/components/ui/data-table/index.ts";
+	import { Input } from "#lib/components/ui/input/index.ts";
+	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
+	import * as Pagination from "#lib/components/ui/pagination/index.ts";
+	import * as Table from "#lib/components/ui/table/index.ts";
 	import SortingButton from "./SortingButton.svelte";
 
 	let { tableData }: { tableData: Task[] } = $props();

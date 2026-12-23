@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { blur, fly } from "svelte/transition";
 	import { Square, SquareCheck, Weight } from "@lucide/svelte";
-	import { Skeleton } from "$lib/components/ui/skeleton";
-	import * as Card from "$lib/components/ui/card";
-	import * as Tabs from "$lib/components/ui/tabs";
+	import { Skeleton } from "#lib/components/ui/skeleton/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import * as Tabs from "#lib/components/ui/tabs/index.ts";
 
 	type Props = {
 		presents: Promise<{ name: string; weight: number }[]>;

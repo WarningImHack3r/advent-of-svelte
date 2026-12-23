@@ -3,7 +3,7 @@
 	import { blur } from "svelte/transition";
 	import { Heart, HeartPulse } from "@lucide/svelte";
 	import { VisLine, VisXYContainer } from "@unovis/svelte";
-	import * as Card from "$lib/components/ui/card";
+	import * as Card from "#lib/components/ui/card/index.ts";
 
 	let heartRate = $state(0);
 	let data = $state<{ id: number; heartRate: number }[]>([]);

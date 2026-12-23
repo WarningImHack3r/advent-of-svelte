@@ -11,9 +11,9 @@
 	} from "svelte-dnd-action";
 	import { ChevronLeft, ScrollText } from "@lucide/svelte";
 	import defaultTheme from "tailwindcss/defaultTheme";
-	import { Button } from "$lib/components/ui/button";
-	import * as Card from "$lib/components/ui/card";
-	import * as Tooltip from "$lib/components/ui/tooltip";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 
 	// CONSTANTS
 	const cardSize = 6 * 4;

@@ -1,18 +1,18 @@
 <script lang="ts">
 	import { page } from "$app/state";
 	import { ChevronRight, Paintbrush } from "@lucide/svelte";
-	import { Button } from "$lib/components/ui/button";
-	import * as Tabs from "$lib/components/ui/tabs";
-	import Day1 from "$lib/components/days/2023/Day1.svelte";
-	import Day2 from "$lib/components/days/2023/Day2.svelte";
-	import Day3 from "$lib/components/days/2023/Day3.svelte";
-	import Day4 from "$lib/components/days/2023/Day4.svelte";
-	import Day5 from "$lib/components/days/2023/Day5.svelte";
-	import Day6 from "$lib/components/days/2023/Day6.svelte";
-	import Day7 from "$lib/components/days/2023/Day7.svelte";
-	import Day8 from "$lib/components/days/2023/Day8.svelte";
-	import Day9 from "$lib/components/days/2023/Day9.svelte";
-	import Day11 from "$lib/components/days/2023/Day11.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import * as Tabs from "#lib/components/ui/tabs/index.ts";
+	import Day1 from "#lib/components/days/2023/Day1.svelte";
+	import Day2 from "#lib/components/days/2023/Day2.svelte";
+	import Day3 from "#lib/components/days/2023/Day3.svelte";
+	import Day4 from "#lib/components/days/2023/Day4.svelte";
+	import Day5 from "#lib/components/days/2023/Day5.svelte";
+	import Day6 from "#lib/components/days/2023/Day6.svelte";
+	import Day7 from "#lib/components/days/2023/Day7.svelte";
+	import Day8 from "#lib/components/days/2023/Day8.svelte";
+	import Day9 from "#lib/components/days/2023/Day9.svelte";
+	import Day11 from "#lib/components/days/2023/Day11.svelte";
 
 	let { data } = $props();
 

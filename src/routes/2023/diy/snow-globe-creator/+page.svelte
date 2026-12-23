@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { ChevronLeft, Snowflake } from "@lucide/svelte";
-	import Snowflakes from "$lib/components/Snowflakes.svelte";
-	import Day15 from "$lib/components/days/2023/Day15.svelte";
-	import { Button } from "$lib/components/ui/button";
-	import { Checkbox } from "$lib/components/ui/checkbox";
-	import { Label } from "$lib/components/ui/label";
-	import * as Card from "$lib/components/ui/card";
-	import * as Tooltip from "$lib/components/ui/tooltip";
+	import Snowflakes from "#lib/components/Snowflakes.svelte";
+	import Day15 from "#lib/components/days/2023/Day15.svelte";
+	import { Button } from "#lib/components/ui/button/index.ts";
+	import { Checkbox } from "#lib/components/ui/checkbox/index.ts";
+	import { Label } from "#lib/components/ui/label/index.ts";
+	import * as Card from "#lib/components/ui/card/index.ts";
+	import * as Tooltip from "#lib/components/ui/tooltip/index.ts";
 
 	type Image = {
 		src: string;

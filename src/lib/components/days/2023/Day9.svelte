@@ -3,7 +3,7 @@
 	import { fromAction } from "svelte/attachments";
 	import { AlarmClock } from "@lucide/svelte";
 	import { confetti } from "@neoconfetti/svelte";
-	import * as Card from "$lib/components/ui/card";
+	import * as Card from "#lib/components/ui/card/index.ts";
 
 	let days = $state(-1);
 	let hours = $state(-1);
