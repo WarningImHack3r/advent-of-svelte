@@ -29,7 +29,7 @@
 		"@sveltejs/kit": "^3.0.0",
 		"@sveltejs/load-config": "^0.2.4",
 		"@tailwindcss/vite": "^4.3.5",
-		"@tanstack/table-core": "^8.21.3",
+		"@tanstack/svelte-table": "^9.3.6",
 		"@total-typescript/ts-reset": "^0.6.1",
 		"@unovis/svelte": "^1.9.0",
 		"@vercel/speed-insights": "^2.1.1",

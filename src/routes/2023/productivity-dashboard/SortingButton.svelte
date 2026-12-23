@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { ComponentProps } from "svelte";
 	import { ArrowDownAZ, ArrowDownZA, ArrowUpDown } from "@lucide/svelte";
-	import { type SortDirection } from "@tanstack/table-core";
+	import type { SortDirection } from "@tanstack/svelte-table";
 	import { Button } from "#lib/components/ui/button/index.ts";
 
 	type Props = ComponentProps<typeof Button> & {

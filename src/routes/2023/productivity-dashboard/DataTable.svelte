@@ -1,26 +1,27 @@
 <script lang="ts">
 	import { createRawSnippet } from "svelte";
 	import {
-		type Column,
-		type ColumnDef,
-		type ColumnFiltersState,
-		type PaginationState,
-		type SortingState,
-		type VisibilityState,
-		getCoreRowModel,
-		getFilteredRowModel,
-		getPaginationRowModel,
-		getSortedRowModel
-	} from "@tanstack/table-core";
+		columnFilteringFeature,
+		columnVisibilityFeature,
+		createColumnHelper,
+		createFilteredRowModel,
+		createPaginatedRowModel,
+		createSortedRowModel,
+		createTable,
+		filterFn_includesString,
+		FlexRender,
+		renderComponent,
+		renderSnippet,
+		rowPaginationFeature,
+		rowSelectionFeature,
+		rowSortingFeature,
+		sortFn_alphanumeric,
+		sortFn_text,
+		tableFeatures
+	} from "@tanstack/svelte-table";
 	import { ChevronDown, ChevronLeft, ChevronRight } from "@lucide/svelte";
 	import type { Task } from "#lib/components/days/2023/Day5.svelte";
 	import { Button } from "#lib/components/ui/button/index.ts";
-	import {
-		createSvelteTable,
-		FlexRender,
-		renderComponent,
-		renderSnippet
-	} from "#lib/components/ui/data-table/index.ts";
 	import { Input } from "#lib/components/ui/input/index.ts";
 	import * as DropdownMenu from "#lib/components/ui/dropdown-menu/index.ts";
 	import * as Pagination from "#lib/components/ui/pagination/index.ts";
@@ -29,44 +30,49 @@
 
 	let { tableData }: { tableData: Task[] } = $props();
 
-	let pagination = $state<PaginationState>({ pageIndex: 0, pageSize: 10 });
-	let sorting = $state<SortingState>([]);
-	let columnFilters = $state<ColumnFiltersState>([]);
-	let columnVisibility = $state<VisibilityState>({});
+	const features = tableFeatures({
+		columnFilteringFeature,
+		columnVisibilityFeature,
+		rowPaginationFeature,
+		rowSelectionFeature,
+		rowSortingFeature,
+		filteredRowModel: createFilteredRowModel(),
+		paginatedRowModel: createPaginatedRowModel(),
+		sortedRowModel: createSortedRowModel(),
+		filterFns: { includesString: filterFn_includesString },
+		sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text }
+	});
 
-	function setNextSorting<T>(column: Column<T>) {
-		const next = column.getNextSortingOrder();
-		if (next === false) column.clearSorting();
-		else column.toggleSorting(next === "desc");
-	}
-
-	const columns: ColumnDef<Task>[] = [
-		{
-			accessorKey: "elf",
+	const columnHelper = createColumnHelper<typeof features, Task>();
+	const columns = columnHelper.columns([
+		columnHelper.accessor("elf", {
 			header: ({ column }) =>
 				renderComponent(SortingButton, {
 					name: "Elf",
 					sortingOrder: column.getIsSorted(),
-					onclick: () => setNextSorting(column)
+					onclick: () => {
+						const next = column.getNextSortingOrder();
+						if (next === false) column.clearSorting();
+						else column.toggleSorting(next === "desc");
+					}
 				}),
-			cell: ({ row }) =>
+			cell: ({ getValue }) =>
 				renderSnippet(
 					createRawSnippet(getName => ({
 						render: () => `<div class="font-semibold">${getName()}</div>`
 					})),
-					row.getValue("elf")
+					getValue()
 				)
-		},
-		{
-			accessorKey: "task",
+		}),
+		columnHelper.accessor("task", {
 			header: "Task",
-			cell: ({ row }) => {
+			cell: ({ getValue }) => {
 				return renderSnippet(
 					createRawSnippet(getAmount => ({
 						render: () => `<div class="text-muted-foreground">${getAmount()}</div>`
 					})),
 					(() => {
-						switch (row.getValue("task")) {
+						switch (getValue()) {
 							case "CREATED_TOY":
 								return "created a toy";
 							case "WRAPPED_PRESENT":
@@ -75,85 +81,37 @@
 					})()
 				);
 			}
-		},
-		{
-			accessorKey: "minutesTaken",
+		}),
+		columnHelper.accessor("minutesTaken", {
 			header: "Minutes Taken",
-			cell: ({ row }) =>
+			cell: ({ getValue }) =>
 				renderSnippet(
 					createRawSnippet(getMinutes => ({
 						render: () => `<div>${getMinutes()}</div>`
 					})),
-					`${row.getValue("minutesTaken")} minutes`
+					`${getValue()} minutes`
 				)
-		},
-		{
-			accessorKey: "date",
+		}),
+		columnHelper.accessor("date", {
 			header: "Date",
-			cell: ({ row }) => {
-				return renderSnippet(
-					createRawSnippet(getValue => {
-						const d = new Date(getValue());
+			cell: ({ getValue }) =>
+				renderSnippet(
+					createRawSnippet(getDate => {
+						const d = new Date(getDate());
 						return {
 							render: () => `${d.toLocaleDateString()} @ ${d.toLocaleTimeString()}`
 						};
 					}),
-					`${row.getValue("date")}`
-				);
-			}
-		}
-	];
-	const table = createSvelteTable({
+					getValue()
+				)
+		})
+	]);
+	const table = createTable({
+		features,
 		get data() {
 			return tableData;
 		},
-		columns,
-		state: {
-			get pagination() {
-				return pagination;
-			},
-			get sorting() {
-				return sorting;
-			},
-			get columnFilters() {
-				return columnFilters;
-			},
-			get columnVisibility() {
-				return columnVisibility;
-			}
-		},
-		onPaginationChange: updater => {
-			if (typeof updater === "function") {
-				pagination = updater(pagination);
-			} else {
-				pagination = updater;
-			}
-		},
-		onSortingChange: updater => {
-			if (typeof updater === "function") {
-				sorting = updater(sorting);
-			} else {
-				sorting = updater;
-			}
-		},
-		onColumnFiltersChange: updater => {
-			if (typeof updater === "function") {
-				columnFilters = updater(columnFilters);
-			} else {
-				columnFilters = updater;
-			}
-		},
-		onColumnVisibilityChange: updater => {
-			if (typeof updater === "function") {
-				columnVisibility = updater(columnVisibility);
-			} else {
-				columnVisibility = updater;
-			}
-		},
-		getCoreRowModel: getCoreRowModel(),
-		getPaginationRowModel: getPaginationRowModel(),
-		getSortedRowModel: getSortedRowModel(),
-		getFilteredRowModel: getFilteredRowModel()
+		columns
 	});
 </script>
 
@@ -197,12 +155,9 @@
 				{#each table.getHeaderGroups() as headerGroup (headerGroup.id)}
 					<Table.Row>
 						{#each headerGroup.headers as header (header.id)}
-							<Table.Head>
+							<Table.Head colspan={header.colSpan}>
 								{#if !header.isPlaceholder}
-									<FlexRender
-										content={header.column.columnDef.header}
-										context={header.getContext()}
-									/>
+									<FlexRender {header} />
 								{/if}
 							</Table.Head>
 						{/each}
@@ -214,7 +169,7 @@
 					<Table.Row data-state={row.getIsSelected() && "selected"}>
 						{#each row.getVisibleCells() as cell (cell.id)}
 							<Table.Cell>
-								<FlexRender content={cell.column.columnDef.cell} context={cell.getContext()} />
+								<FlexRender {cell} />
 							</Table.Cell>
 						{/each}
 					</Table.Row>
@@ -238,7 +193,7 @@
 		<Pagination.Root
 			class="mx-0 w-auto flex-row"
 			count={table.getFilteredRowModel().rows.length}
-			perPage={pagination.pageSize}
+			perPage={table.atoms.pagination.get().pageSize}
 			onPageChange={page => table.setPageIndex(page - 1)}
 		>
 			{#snippet children({ pages, currentPage })}
